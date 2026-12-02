@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="ejecutivo" data-textura="flujo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Foto de campo</title>
+<meta name="theme-color" content="#121723">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..700&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script>try{var s=JSON.parse(localStorage.getItem('fotocampo.v1')||'{}');if(s.tema)document.documentElement.dataset.tema=s.tema;if(s.textura)document.documentElement.dataset.textura=s.textura}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="hxFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hx-a)"/><stop offset="1" style="stop-color:var(--hx-b)"/></linearGradient>
+</defs></svg>
+
+<!-- Texturas de fondo (se elige una en Apariencia) -->
+<svg class="tex t-flujo" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
+ <path class="b" d="M-120 1060 C 240 800 470 470 930 390 S 1530 150 1740 -80"/>
+ <path class="l1" d="M-80 930 C 270 720 520 400 960 330 S 1520 120 1700 -70"/>
+ <path class="l2" d="M-80 1010 C 320 820 570 490 1010 410 S 1550 200 1720 10"/>
+ <path class="l3" d="M 160 1080 C 500 930 740 630 1150 540 S 1590 350 1740 210"/>
+</svg>
+<svg class="tex t-panal" aria-hidden="true"><defs><pattern id="pPanal" width="56" height="97" patternUnits="userSpaceOnUse"><path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 97"/></pattern></defs><rect width="100%" height="100%" fill="url(#pPanal)"/></svg>
+<svg class="tex t-celosia" aria-hidden="true"><defs><pattern id="pCel" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 0 L34 34 M34 0 L0 34"/></pattern></defs><rect width="100%" height="100%" fill="url(#pCel)"/></svg>
+<svg class="tex t-topo" id="topo" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+
+<div class="app">
+ <header class="top">
+  <div class="brand"><span>Registro fotográfico</span><h1>Foto de campo</h1></div>
+  <div class="top-r">
+   <span class="gps" id="gps"><i></i><span id="gpsTxt">Buscando GPS…</span></span>
+   <button class="icon-btn" id="apaBtn" type="button" aria-label="Apariencia: temas y texturas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.6-1.3-1.8-1.3-3.1 0-1 .8-1.9 1.9-1.9H17a4 4 0 0 0 4-4C21 6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/></svg></button>
+  </div>
+ </header>
+
+ <div class="grid">
+  <section class="col-l">
+   <div class="visor"><div class="stage" id="stage">
+    <div class="empty">
+     <svg viewBox="0 0 120 120" aria-hidden="true"><path class="hx-f" d="M60 4 L110 32 L110 88 L60 116 L10 88 L10 32 Z"/><path class="hx-r" d="M60 4 L110 32 L110 88 L60 116 L10 88 L10 32 Z"/><g class="cam"><rect x="34" y="46" width="52" height="36" rx="7"/><path d="M48 46l4-7h16l4 7"/><circle cx="60" cy="64" r="10"/></g></svg>
+     <div><b>Listo para registrar</b>Toma una foto y se le estampan la ubicación y los datos del proyecto activo.</div>
+    </div>
+   </div></div>
+
+   <div class="acts">
+    <label class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>Tomar foto<input type="file" accept="image/*" capture="environment" id="cam"></label>
+    <label class="btn">Cámara o galería<input type="file" accept="image/jpeg,image/*" id="gal"></label>
+    <button class="btn wide" id="toDrive" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3h8l6 10-4 7H6l-4-7z"/><path d="M8 3l6 10h8M2 13l4 7 6-10"/></svg>Enviar a Drive</button>
+    <button class="btn" id="dl" type="button" disabled>Guardar en el equipo</button>
+    <button class="btn" id="gpsNow" type="button">Actualizar GPS</button>
+   </div>
+
+   <div class="hive" id="hive" aria-label="Lectura del GPS">
+    <div class="hx"><div><small>Latitud</small><b id="vLat">—</b></div></div>
+    <div class="hx"><div><small>Longitud</small><b id="vLon">—</b></div></div>
+    <div class="hx"><div><small>Altitud</small><b id="vAlt">—</b><em>m s.n.m.</em></div></div>
+    <div class="hx"><div><small>Precisión</small><b id="vAcc">—</b><em>metros</em></div></div>
+   </div>
+   <p class="utm-line" id="utmOut">UTM WGS84 · <b>—</b></p>
+  </section>
+
+  <section class="col-r pnls">
+   <details class="pnl" open><summary><span class="pnl-l"></span><span class="pnl-t">Proyecto<small id="projSub">Datos que se estampan en la foto</small></span><span class="pnl-c"></span></summary><div class="pnl-b">
+    <div class="projs" id="projs"></div>
+    <div class="two" style="margin-top:10px"><input type="text" id="newName" placeholder="Nombre del nuevo proyecto"><button class="btn" id="addProj" type="button">Crear proyecto</button></div>
+    <p class="hint">El archivo se nombra con fecha, hora y proyecto. Al enviarlo a Drive, elige la carpeta Fotos de campo › proyecto.</p>
+    <label class="f">Campos (marca los que se muestran)</label>
+    <div id="fields"></div>
+    <div class="two"><button class="btn" id="addField" type="button">+ Campo</button><button class="btn" id="delProj" type="button">Eliminar proyecto</button></div>
+   </div></details>
+
+   <details class="pnl"><summary><span class="pnl-l"></span><span class="pnl-t">Ubicación<small>GPS, coordenadas manuales y datos automáticos</small></span><span class="pnl-c"></span></summary><div class="pnl-b">
+    <label class="f" for="coord">Coordenadas (lat, lon)</label>
+    <input type="text" id="coord" inputmode="decimal" placeholder="-6.0346, -76.9714">
+    <p class="hint">Se llenan solas con el GPS. Si no hay señal, pégalas desde Google Maps.</p>
+    <div class="two"><div><label class="f" for="alt">Altitud (m)</label><input type="number" id="alt" inputmode="decimal"></div><div><label class="f" for="acc">Precisión (± m)</label><input type="number" id="acc" inputmode="decimal"></div></div>
+    <label class="f">Datos automáticos del sello</label>
+    <div id="autos"></div>
+    <label class="f">Formato geográfico</label>
+    <div class="seg" id="geoFmt"></div>
+   </div></details>
+
+   <details class="pnl"><summary><span class="pnl-l"></span><span class="pnl-t">Sello<small>Posición, tamaño, color y logo</small></span><span class="pnl-c"></span></summary><div class="pnl-b">
+    <label class="f">Posición</label><div class="seg" id="pos"></div>
+    <label class="f">Tamaño de letra</label><div class="seg" id="size"></div>
+    <label class="f" for="bg">Opacidad del fondo</label><input type="range" id="bg" min="0" max="0.9" step="0.05">
+    <label class="f">Color del título</label><div class="projs" id="accs"></div>
+    <label class="f">Logo</label>
+    <div class="two"><label class="btn">Elegir logo<input type="file" accept="image/*" id="logoIn"></label><button class="btn" id="logoOff" type="button">Quitar logo</button></div>
+    <label class="f">Resolución de la foto</label><div class="seg" id="qual"></div>
+   </div></details>
+
+   <details class="pnl" id="apa"><summary><span class="pnl-l"></span><span class="pnl-t">Apariencia<small>Cinco temas de color y texturas de fondo</small></span><span class="pnl-c"></span></summary><div class="pnl-b">
+    <label class="f">Tema</label><div class="temas" id="temas"></div>
+    <label class="f">Textura</label><div class="texs" id="texs"></div>
+   </div></details>
+
+   <details class="pnl"><summary><span class="pnl-l"></span><span class="pnl-t">Fotos de esta sesión<small id="histSub">Aún no hay fotos</small></span><span class="pnl-c"></span></summary><div class="pnl-b"><div class="hist" id="hist"></div></div></details>
+  </section>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden><i></i><span id="toastTxt"></span><button type="button" id="toastX" aria-label="Cerrar aviso">×</button></div>
+
+<script src="piexif.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
