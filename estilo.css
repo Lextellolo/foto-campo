@@ -72,6 +72,7 @@ button,input,select{font:inherit;color:inherit}
 .gps.ok i{background:var(--ok);box-shadow:0 0 10px var(--ok);animation:destello 1.8s ease-in-out infinite}
 .gps.warn i{background:var(--warn);box-shadow:0 0 10px var(--warn)}
 .gps.bad i{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+.inst{min-height:44px;padding:6px 16px}
 .icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(160deg,var(--shell-a),var(--shell-b));box-shadow:inset 0 1px 0 var(--spec),0 8px 16px -10px var(--drop);display:grid;place-items:center;cursor:pointer}
 .icon-btn svg{width:20px;height:20px}
 

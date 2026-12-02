@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que funcione sin señal en obra.
-const CACHE = 'foto-campo-v2';
+const CACHE = 'foto-campo-v3';
 const SHELL = ['./', 'index.html', 'estilo.css', 'app.js', 'piexif.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

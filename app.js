@@ -202,5 +202,10 @@ if(navigator.geolocation){navigator.geolocation.watchPosition(p=>{fix={lat:p.coo
   if(!img&&(!S.loc||S.loc.src!=='manual')){S.loc={...fix,src:'gps'};save();showLoc()}},
  ()=>gpsPill('bad','GPS sin permiso'),{enableHighAccuracy:true,maximumAge:10000,timeout:60000})}
 else gpsPill('bad','Sin GPS');
+// botón de instalación propio: aparece cuando el navegador permite instalar la app
+let instEv=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('instBtn').hidden=false});
+$('instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();const r=await instEv.userChoice.catch(()=>null);instEv=null;$('instBtn').hidden=true;if(r&&r.outcome==='accepted')toast('App instalada: búscala en tu pantalla de inicio como «Foto campo».','ok')};
+addEventListener('appinstalled',()=>{$('instBtn').hidden=true});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
